@@ -8,12 +8,15 @@ Android-telefoon. Zap-it is **alleen een speler**: er zitten geen zenders, films
 Download de nieuwste APK bij [Releases](https://github.com/f-de-groot/zapit-releases/releases/latest) en open hem op je
 toestel. Android vraagt één keer toestemming om apps uit deze bron te installeren.
 
+Vraagt Google Play Protect of de app gescand mag worden? Kies dan **App scannen**, of **Meer details** en daarna
+**Installeren zonder te scannen**. Google kent de app nog niet, want hij staat niet in de Play Store.
+
 ## Bijwerken
 
-Vanaf versie 0.6.6 kijkt Zap-it één keer per dag zelf of er een nieuwe versie is. Bijwerken doe je in de app:
+Vanaf versie 0.6.7 kijkt Zap-it één keer per dag zelf of er een nieuwe versie is. Bijwerken doe je in de app:
 **Instellingen › Over › Bijwerken**. Je bron, zenderlijst en instellingen blijven bewaard.
 
-Heb je een oudere versie? Installeer 0.6.6 of nieuwer dan één keer met de hand, over de oude versie heen. Verwijder de
+Heb je een oudere versie? Installeer 0.6.7 of nieuwer dan één keer met de hand, over de oude versie heen. Verwijder de
 oude versie niet, anders moet je alles opnieuw instellen.
 
 ## Openbronsoftware
