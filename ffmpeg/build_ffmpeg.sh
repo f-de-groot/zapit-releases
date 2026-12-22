@@ -1,29 +1,29 @@
 #!/bin/bash
 #
-# Bouwt FFmpeg (LGPL, alleen de audiodecoders dca, truehd, mlp, ac3 en eac3) en de JNI-laag van Media3 (libffmpegJNI.so) voor
-# armeabi-v7a en arm64-v8a, en zet de .so-bestanden in ../src/main/jniLibs. Zie ../README.md.
+# Builds FFmpeg (LGPL, only the audio decoders dca, truehd, mlp, ac3 and eac3) and the Media3 JNI layer
+# (libffmpegJNI.so) for armeabi-v7a and arm64-v8a, and puts the .so files in ../src/main/jniLibs.
 #
-# Afgeleid van libraries/decoder_ffmpeg/src/main/jni/build_ffmpeg.sh uit Media3 1.11.1 (Apache 2.0, Copyright (C) 2019
-# The Android Open Source Project). Verschillen:
-# - --enable-shared/--disable-static: FFmpeg wordt gedeelde bibliotheken (libavutil, libswresample, libavcodec), zodat
-#   FFmpeg (LGPL) los en vervangbaar in de APK zit. Geen --enable-gpl, geen --enable-nonfree.
-# - Alleen armeabi-v7a en arm64-v8a.
-# - De JNI-laag wordt hier ook gebouwd (CMake + Ninja met de NDK-toolchain), zodat Gradle niets hoeft te compileren.
-# - Draait onder Linux, macOS en Git Bash op Windows (HOST_PLATFORM windows-x86_64; make en ninja uit de SDK).
+# Derived from libraries/decoder_ffmpeg/src/main/jni/build_ffmpeg.sh in Media3 1.11.1 (Apache 2.0, Copyright (C) 2019
+# The Android Open Source Project). Differences:
+# - --enable-shared/--disable-static: FFmpeg becomes shared libraries (libavutil, libswresample, libavcodec), so that
+#   FFmpeg (LGPL) stays separate and replaceable in the APK. No --enable-gpl, no --enable-nonfree.
+# - Only armeabi-v7a and arm64-v8a.
+# - The JNI layer is built here too (CMake + Ninja with the NDK toolchain), so Gradle does not have to compile anything.
+# - Runs on Linux, macOS and Git Bash on Windows (HOST_PLATFORM windows-x86_64; make and ninja from the SDK).
 #
-# Gebruik:
+# Usage:
 #   ./build_ffmpeg.sh <NDK_PATH> <HOST_PLATFORM> <FFMPEG_SRC> <CMAKE_BIN_DIR>
-#     NDK_PATH       bijv. $ANDROID_HOME/ndk/30.0.16248370
-#     HOST_PLATFORM  linux-x86_64, darwin-x86_64 of windows-x86_64
-#     FFMPEG_SRC     een schone checkout van FFmpeg (git clone --depth 1 --branch n7.1.5 https://git.ffmpeg.org/ffmpeg.git)
-#     CMAKE_BIN_DIR  map met cmake en ninja, bijv. $ANDROID_HOME/cmake/4.1.2/bin
+#     NDK_PATH       e.g. $ANDROID_HOME/ndk/30.0.16248370
+#     HOST_PLATFORM  linux-x86_64, darwin-x86_64 or windows-x86_64
+#     FFMPEG_SRC     a clean FFmpeg checkout (git clone --depth 1 --branch n7.1.5 https://git.ffmpeg.org/ffmpeg.git)
+#     CMAKE_BIN_DIR  directory with cmake and ninja, e.g. $ANDROID_HOME/cmake/4.1.2/bin
 set -eu
 
 NDK_PATH="$1"
 HOST_PLATFORM="$2"
 FFMPEG_SRC="$3"
 CMAKE_BIN_DIR="$4"
-ANDROID_ABI=28 # = minSdk van de app
+ANDROID_ABI=28 # = minSdk of the app
 ENABLED_DECODERS=(dca truehd mlp ac3 eac3)
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -31,7 +31,7 @@ JNI_LIBS_DIR="${SCRIPT_DIR}/../src/main/jniLibs"
 WORK_DIR="${FFMPEG_SRC}/android-build"
 JOBS="$(nproc 2> /dev/null || sysctl -n hw.ncpu 2> /dev/null || echo 4)"
 
-# Native Windows-programma's (cmake.exe, ninja.exe) krijgen Windows-paden; onder Linux/macOS verandert er niets.
+# Native Windows programs (cmake.exe, ninja.exe) get Windows paths; nothing changes on Linux/macOS.
 native_path() {
     if command -v cygpath > /dev/null; then cygpath -m "$1"; else echo "$1"; fi
 }
@@ -45,12 +45,12 @@ fi
 HOST_OPTIONS=""
 if [[ "${HOST_PLATFORM}" == windows-* ]]; then
     MAKE="${NDK_PATH}/prebuilt/${HOST_PLATFORM}/bin/make.exe"
-    # Git Bash erft TMPDIR als Windows-pad (C:\...); configure kan daar geen testbestanden in maken.
+    # Git Bash inherits TMPDIR as a Windows path (C:\...); configure cannot create test files there.
     export TMPDIR="${WORK_DIR}/tmp"
     mkdir -p "${TMPDIR}"
-    # configure eist een host-compiler (C11), maar met deze opties bouwt make geen enkel host-programma (die zijn
-    # er alleen voor --enable-hardcoded-tables en de tests). Windows heeft hier geen gcc; de NDK-clang voor x86_64
-    # haalt de controles van configure, en wat hij maakt wordt nooit uitgevoerd.
+    # configure requires a host compiler (C11), but with these options make builds no host programs at all (they only
+    # exist for --enable-hardcoded-tables and the tests). Windows has no gcc here; the NDK clang for x86_64 passes
+    # the configure checks, and what it builds is never run.
     HOST_OPTIONS="--host-cc=${TOOLCHAIN_PREFIX}/x86_64-linux-android${ANDROID_ABI}-clang"
 else
     MAKE=make
@@ -80,7 +80,7 @@ for decoder in "${ENABLED_DECODERS[@]}"; do
     COMMON_OPTIONS="${COMMON_OPTIONS} --enable-decoder=${decoder}"
 done
 
-# $1 = ABI, overige argumenten = configure-opties voor die ABI.
+# $1 = ABI, other arguments = configure options for that ABI.
 build_abi() {
     local abi="$1"
     shift
@@ -96,9 +96,9 @@ build_abi() {
         "$@" \
         ${COMMON_OPTIONS}
     "${MAKE}" -j"${JOBS}"
-    "${MAKE}" install-libs # installeert gestript (llvm-strip)
+    "${MAKE}" install-libs # installs stripped (llvm-strip)
 
-    # De JNI-laag, met de headers van deze configure-run (avconfig.h, ffversion.h).
+    # The JNI layer, with the headers of this configure run (avconfig.h, ffversion.h).
     local cmake_build="${WORK_DIR}/jni-${abi}"
     rm -rf "${cmake_build}"
     "${CMAKE_BIN_DIR}/cmake" \
@@ -119,7 +119,7 @@ build_abi() {
     mkdir -p "${out}"
     cp "${FFMPEG_SRC}/${libdir}"/lib{avutil,swresample,avcodec}.so "${out}/"
     cp "${cmake_build}/libffmpegJNI.so" "${out}/"
-    # Gestript in het repo: de CI heeft geen NDK, dus Gradle kan het daar niet zelf doen.
+    # Stripped in the repo: CI has no NDK, so Gradle cannot do it there.
     "${TOOLCHAIN_PREFIX}/llvm-strip" --strip-unneeded "${out}/libffmpegJNI.so"
 
     "${MAKE}" clean
@@ -139,5 +139,5 @@ build_abi arm64-v8a \
     --cpu=armv8-a \
     --cross-prefix="${TOOLCHAIN_PREFIX}/aarch64-linux-android${ANDROID_ABI}-"
 
-echo "Klaar:"
+echo "Done:"
 ls -l "${JNI_LIBS_DIR}"/*

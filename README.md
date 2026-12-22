@@ -1,26 +1,44 @@
-# Zap-it: downloads
+# Zap-it
 
-Hier staan de versies van Zap-it, een speler voor je eigen IPTV-abonnement op Google TV, Android-tablet en
-Android-telefoon. Zap-it is **alleen een speler**: er zitten geen zenders, films of abonnementen bij.
+An IPTV player for Google TV, Android tablets and phones (Android 9 or newer).
 
-## Installeren
+> **Zap-it is only a player.** It contains no channels, streams, playlists or subscriptions, and none are offered here.
+> You add your own source and are responsible for what you play. Use at your own risk.
 
-Download de nieuwste APK bij [Releases](https://github.com/f-de-groot/zapit-releases/releases/latest) en open hem op je
-toestel. Android vraagt één keer toestemming om apps uit deze bron te installeren.
+## Install
 
-Vraagt Google Play Protect of de app gescand mag worden? Kies dan **App scannen**, of **Meer details** en daarna
-**Installeren zonder te scannen**. Google kent de app nog niet, want hij staat niet in de Play Store.
+**Phone or tablet**
 
-## Bijwerken
+1. Download the `.apk` from the [latest release](https://github.com/f-de-groot/zapit-releases/releases/latest).
+2. Open it and allow your browser to install apps when Android asks.
 
-Vanaf versie 0.6.7 kijkt Zap-it één keer per dag zelf of er een nieuwe versie is. Bijwerken doe je in de app:
-**Instellingen › Over › Bijwerken**. Je bron, zenderlijst en instellingen blijven bewaard.
+**Google TV**
 
-Heb je een oudere versie? Installeer 0.6.7 of nieuwer dan één keer met de hand, over de oude versie heen. Verwijder de
-oude versie niet, anders moet je alles opnieuw instellen.
+1. Install **Downloader** (by AFTVnews) from the Play Store.
+2. Go to **Settings › System › About** and press **Android TV OS build** seven times.
+3. Go to **Settings › Apps › Security & restrictions › Unknown sources** and switch on **Downloader**.
+4. In Downloader, open `github.com/f-de-groot/zapit-releases/releases/latest` and choose the `.apk`.
 
-## Openbronsoftware
+Play Protect may warn you, because Zap-it is not in the Play Store. Choose **Scan app** to have Google check it first.
 
-Zap-it gebruikt onder meer FFmpeg 7.1.5 (LGPL 2.1 of later), als losse, vervangbare bibliotheken in de APK. De bron staat
-op <https://git.ffmpeg.org/ffmpeg.git>, tag `n7.1.5`; het bouwscript staat in [`ffmpeg/`](ffmpeg). Alle licenties staan
-in de app bij Instellingen › Over › Openbronlicenties.
+Then open Zap-it and add your own source: Xtream Codes or an M3U link. It is only a player, so without a source there is
+nothing to watch.
+
+## Update
+
+From version 0.6.7: **Settings › About › Check for updates**. On an older version, install the new APK over it. Do not
+uninstall first, or you lose your settings.
+
+## Disclaimer
+
+- Zap-it is only a player. It does not provide, host, sell or recommend any content or provider.
+- The developer has no control over, and is not responsible for, the sources you add or what you watch.
+- Only play content you have the rights to, and follow the laws of your country.
+- Zap-it is provided "as is", without any warranty. To the extent permitted by law, the developer accepts no liability
+  for any damage, loss or claim resulting from its use.
+
+## Open source
+
+Zap-it uses FFmpeg 7.1.5 (LGPL 2.1 or later) as separate, replaceable libraries. Source:
+<https://git.ffmpeg.org/ffmpeg.git>, tag `n7.1.5`; build files: [`ffmpeg/`](ffmpeg). All licences are in the app under
+**Settings › About › Open-source licences**.

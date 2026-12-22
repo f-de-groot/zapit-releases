@@ -13,11 +13,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-# Zap-it: afgeleid van libraries/decoder_ffmpeg/src/main/jni/CMakeLists.txt uit Media3 1.11.1. Twee verschillen:
-# - FFmpeg is als gedeelde bibliotheek gebouwd (.so in plaats van .a), zodat FFmpeg (LGPL) een losse, vervangbare
-#   bibliotheek in de APK blijft.
-# - De plek van de FFmpeg-bron en de gebouwde bibliotheken komt van buiten (FFMPEG_LOCATION, FFMPEG_LIBS), want
-#   build_ffmpeg.sh roept dit bestand zelf aan; de Gradle-build compileert niets.
+# Zap-it: derived from libraries/decoder_ffmpeg/src/main/jni/CMakeLists.txt in Media3 1.11.1. Two differences:
+# - FFmpeg is built as a shared library (.so instead of .a), so that FFmpeg (LGPL) stays a separate, replaceable
+#   library in the APK.
+# - The location of the FFmpeg source and the built libraries is passed in (FFMPEG_LOCATION, FFMPEG_LIBS), because
+#   build_ffmpeg.sh calls this file itself; the Gradle build compiles nothing.
 
 cmake_minimum_required(VERSION 3.21.0 FATAL_ERROR)
 
